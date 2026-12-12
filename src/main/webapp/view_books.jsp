@@ -7,116 +7,141 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>View Books</title>
+<title>View Book</title>
 <%@include file="all_component/allCss.jsp"%>
 <style>
+/* Card Styles */
 .book-card {
-	border-radius: 10px;
-	overflow: hidden;
-	transition: transform 0.2s, box-shadow 0.2s;
-	margin-bottom: 25px;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    margin-bottom: 40px;
+    overflow: hidden;
 }
-
 .book-card:hover {
-	transform: translateY(-5px);
-	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
 }
 
+/* Image */
 .book-card img {
-	height: 180px;
-	width: 130px;
-	object-fit: cover;
-	border-radius: 6px;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 180px;
+    height: 220px;
+    object-fit: cover;
 }
 
+/* Book Details */
+.card-body h4 {
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #0d6efd;
+}
+.card-body p {
+    margin-bottom: 8px;
+    color: #555;
+}
+.card-body h5 {
+    margin-top: 15px;
+    margin-bottom: 12px;
+    color: #dc3545;
+}
+
+/* Icons */
 .book-icons i {
-	margin-right: 8px;
+    margin-right: 6px;
 }
-
 .book-icons span {
-	margin-right: 20px;
-	font-size: 0.9rem;
+    margin-right: 20px;
+    font-size: 0.9rem;
 }
 
+/* Action Buttons */
 .book-actions a {
-	margin-right: 10px;
+    margin-right: 10px;
+}
+.book-actions .btn {
+    border-radius: 10px;
+    padding: 8px 15px;
+    font-size: 0.9rem;
+}
+.book-actions .btn i {
+    margin-right: 5px;
+}
+
+/* Responsive */
+@media(max-width:768px){
+    .book-card img {
+        margin: 0 auto 15px auto;
+    }
 }
 </style>
 </head>
 <body>
-	<%@include file="all_component/navbar.jsp"%>
-	
-	<%
-	int bid = Integer.parseInt(request.getParameter("bid"));
-	BookDAOImpl dao = new BookDAOImpl(DBConnect.getConn());
-	BookDtls b = dao.getBookById(bid);
-	%>
+<%@include file="all_component/navbar.jsp"%>
 
-	<div class="container my-5">
-		<h2 class="text-center mb-5 fw-bold">View Books</h2>
+<%
+int bid = Integer.parseInt(request.getParameter("bid"));
+BookDAOImpl dao = new BookDAOImpl(DBConnect.getConn());
+BookDtls b = dao.getBookById(bid);
+%>
 
-		<!-- Book Card -->
-		<div class="card shadow-sm book-card">
-			<div class="row g-0 align-items-center p-3">
-				<!-- Image -->
-				<div class="col-md-3 text-center">
-					<img src="img/<%=b.getPhotoName() %>" class="img-fluid" alt="Book Image">
-				</div>
+<div class="container my-5">
+    <h2 class="text-center mb-5 fw-bold">Book Details</h2>
 
-				<!-- Details -->
-				<div class="col-md-9">
-					<div class="card-body">
-						<h4 class="card-title fw-bold"><%=b.getBookName()%></h4>
-						<p class="card-text mb-1">
-							<strong>Author:</strong> <%=b.getAuthor()%>
-						</p>
-						<p class="card-text mb-2">
-							<strong>Category:</strong> <%=b.getBookCategory()%>
-						</p>
-						<%
-						if("Other".equals(b.getBookCategory()))
-						{%>
-							<h5>Contact To Seller</h5>
-							<h5><i class="far fa-envelope"></i>Email: <%=b.getEmail() %></h5>
-						<%}
-						%>
-						<!-- Icons -->
-						<div class="book-icons d-flex align-items-center mb-3">
-							<i class="fas fa-money-bill-wave fa-lg text-primary"></i><span>Cash
-								On Delivery</span> <i class="fas fa-undo-alt fa-lg text-success"></i><span>Return
-								Available</span> <i class="fas fa-truck-moving fa-lg text-danger"></i><span>Free
-								Shipping</span>
-						</div>
-						<!-- Actions -->
-						<%
-							if("Other".equals(b.getBookCategory()))
-							{%>
-								<div class="book-actions d-flex gap-2 flex-wrap">
-							<a href="index.jsp"
-								class="btn btn-danger btn-sm d-flex align-items-center gap-1">
-								Continue Shopping
-							</a> <a href="#"
-								class="btn btn-success btn-sm d-flex align-items-center gap-1">
-								<i class="fas fa-indian-rupee-sign"></i> 200
-							</a>
-						</div>
-							<%}else {%>
-								<div class="book-actions d-flex gap-2 flex-wrap">
-							<a href="#"
-								class="btn btn-danger btn-sm d-flex align-items-center gap-1">
-								<i class="fas fa-cart-plus"></i> Add Cart
-							</a> <a href="#"
-								class="btn btn-success btn-sm d-flex align-items-center gap-1">
-								<i class="fas fa-indian-rupee-sign"></i> 200
-							</a>
-						</div>
-							<%}
-						%>
-						
-					</div>
-				</div>
-			</div>
-		</div>
-		</div>
+    <div class="card book-card p-3">
+        <div class="row g-0 align-items-center">
+            <!-- Image -->
+            <div class="col-md-3 text-center mb-3 mb-md-0">
+                <img src="img/<%=b.getPhotoName()%>" alt="<%=b.getBookName()%>">
+            </div>
 
-		
+            <!-- Details -->
+            <div class="col-md-9">
+                <div class="card-body">
+                    <h4><%=b.getBookName()%></h4>
+                    <p><strong>Author:</strong> <%=b.getAuthor()%></p>
+                    <p><strong>Category:</strong> <%=b.getBookCategory()%></p>
+
+                    <% if("Other".equals(b.getBookCategory())) { %>
+                        <h5>Contact Seller</h5>
+                        <p><i class="far fa-envelope"></i> <%=b.getEmail()%></p>
+                    <% } %>
+
+                    <!-- Features Icons -->
+                    <div class="book-icons d-flex flex-wrap mb-3">
+                        <i class="fas fa-money-bill-wave text-primary"></i><span>Cash On Delivery</span>
+                        <i class="fas fa-undo-alt text-success"></i><span>Return Available</span>
+                        <i class="fas fa-truck-moving text-danger"></i><span>Free Shipping</span>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="book-actions d-flex flex-wrap gap-2">
+                        <% if("Other".equals(b.getBookCategory())) { %>
+                            <a href="index.jsp" class="btn btn-danger d-flex align-items-center">
+                                Continue Shopping
+                            </a>
+                            <a href="#" class="btn btn-success d-flex align-items-center">
+                                <i class="fas fa-indian-rupee-sign"></i> <%=b.getPrice()%>
+                            </a>
+                        <% } else { %>
+                            <a href="#" class="btn btn-danger d-flex align-items-center">
+                                <i class="fas fa-cart-plus"></i> Add Cart
+                            </a>
+                            <a href="#" class="btn btn-success d-flex align-items-center">
+                                <i class="fas fa-indian-rupee-sign"></i> <%=b.getPrice()%>
+                            </a>
+                        <% } %>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%@include file="all_component/footer.jsp"%>
+</body>
+</html>

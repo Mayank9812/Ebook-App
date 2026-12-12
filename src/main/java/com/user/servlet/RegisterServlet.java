@@ -18,51 +18,53 @@ import com.entity.User;
 @WebServlet("/register")
 public class RegisterServlet extends HttpServlet {
 
-	@Override
-	protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-		
-		resp.setContentType("text/html");
-		PrintWriter out = resp.getWriter();
-		try {
-			String name=req.getParameter("fname");
-			String email=req.getParameter("email");
-			String username=req.getParameter("username");
-			String password=req.getParameter("password");
-			String confirmPassword=req.getParameter("confirmPassword");
-			
+    @Override
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 
-			
-			HttpSession session =req.getSession();			
-			
-			if (!password.equals(confirmPassword)) {
-				session.setAttribute("failedMsg", "Password aur Confirm Password match nahi kar rahe!");
-			    resp.sendRedirect("register.jsp");
-	            return;
-	        }
-			User us = new User();
-			us.setName(name);
-			us.setEmail(email);
-			us.setUsername(username);
-			us.setPassword(password);
-			
-			UserDAOImpl dao = new UserDAOImpl(DBConnect.getConn());
-			boolean f=dao.userRegister(us);
-			if(f)
-			{	
-				session.setAttribute("succMsg", "Registration Successfully");
-				resp.sendRedirect("register.jsp");
+        resp.setContentType("text/html");
+        try {
+            String name = req.getParameter("fname");
+            String email = req.getParameter("email");
+            String username = req.getParameter("username");
+            String password = req.getParameter("password");
+            String confirmPassword = req.getParameter("confirmPassword");
 
-			}else {
-				session.setAttribute("failedMsg", "smth went wrong");
-				resp.sendRedirect("register.jsp");
+            HttpSession session = req.getSession();
 
-			}
-			
-			
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-	}
-	
+            if (!password.equals(confirmPassword)) {
+                session.setAttribute("failedMsg", "Password aur Confirm Password match nahi kar rahe!");
+                resp.sendRedirect("register.jsp");
+                return;
+            }
 
+            UserDAOImpl dao = new UserDAOImpl(DBConnect.getConn());
+
+            boolean isAvailable = dao.checkUser(email);
+            if (!isAvailable) {
+                session.setAttribute("failedMsg", "Email already registered!");
+                resp.sendRedirect("register.jsp");
+                return;
+            }
+
+            // Email is available, proceed with registration
+            User us = new User();
+            us.setName(name);
+            us.setEmail(email);
+            us.setUsername(username);
+            us.setPassword(password);
+
+            boolean f = dao.userRegister(us);
+
+            if (f) {
+                session.setAttribute("succMsg", "Registration Successful");
+                resp.sendRedirect("register.jsp");
+            } else {
+                session.setAttribute("failedMsg", "Something went wrong during registration!");
+                resp.sendRedirect("register.jsp");
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
 }

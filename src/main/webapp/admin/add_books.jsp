@@ -10,46 +10,56 @@
     <%@include file="allCss.jsp" %>
     <style>
         body {
-            background-color: #f8f9fa;
+            background: linear-gradient(135deg, #e0f2fe, #f8f9fa);
+            min-height: 100vh;
         }
         .card {
-            border-radius: 15px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-            transition: transform 0.2s, box-shadow 0.2s;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+            transition: transform 0.3s, box-shadow 0.3s;
         }
         .card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.18);
         }
         .btn-primary {
-            background: linear-gradient(90deg, #303f9f, #3f51b5);
+            background: linear-gradient(90deg, #00796b, #00c6ff);
             border: none;
+            font-weight: 600;
             transition: transform 0.2s, box-shadow 0.2s;
         }
         .btn-primary:hover {
             transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            box-shadow: 0 5px 18px rgba(0,0,0,0.2);
+        }
+        .btn-secondary {
+            background-color: #6c757d;
+            border: none;
+        }
+        .btn-secondary:hover {
+            background-color: #5a6268;
         }
         .form-label {
-            font-weight: 500;
+            font-weight: 600;
         }
         .alert {
-            border-radius: 10px;
+            border-radius: 12px;
+            padding: 10px 15px;
         }
     </style>
 </head>
 <body>
 <%@include file= "navbar.jsp" %>
 
-<c:if test="${empty userobj }">
-    <c:redirect url="../Login.jsp"></c:redirect>
+<c:if test="${empty userobj}">
+    <c:redirect url="../login.jsp"></c:redirect>
 </c:if>
 
 <div class="container mt-5 mb-5">
     <div class="row justify-content-center">
         <div class="col-md-6">
             <div class="card p-4">
-                <h3 class="text-center mb-4 fw-bold">📖 Add New Book</h3>
+                <h3 class="text-center mb-4 fw-bold text-primary">📖 Add New Book</h3>
 
                 <!-- Success / Error Messages -->
                 <c:if test="${not empty sessionScope.successMsg}">
@@ -104,12 +114,12 @@
                         <input type="file" name="bimg" class="form-control" accept="image/*">
                     </div>
 
-                    <div class="d-grid">
+                    <div class="d-grid mb-3">
                         <button type="submit" class="btn btn-primary">Add Book</button>
                     </div>
                 </form>
 
-                <div class="mt-3 text-center">
+                <div class="text-center">
                     <a href="admin.jsp" class="btn btn-secondary btn-sm">⬅ Back to Dashboard</a>
                 </div>
             </div>

@@ -50,6 +50,15 @@ public class Cart {
 	public void setTotalPrice(Double totalPrice) {
 		this.totalPrice = totalPrice;
 	}
+	@Override
+	public String toString() {
+		return "Cart [cid=" + cid + ", bid=" + bid + ", userId=" + userId + ", bookName=" + bookName + ", author="
+				+ author + ", price=" + price + ", totalPrice=" + totalPrice + "]";
+	}
+	public Cart() {
+		super();
+		// TODO Auto-generated constructor stub
+	}
 	
 	
 	

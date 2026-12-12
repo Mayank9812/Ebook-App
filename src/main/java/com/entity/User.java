@@ -9,6 +9,9 @@ public class User {
 	private String address;
 	private String landmark;
 	private String city;
+	private String state;
+	private String pincode;
+	private String phno;
 	
 	
 	public User() {
@@ -75,15 +78,18 @@ public class User {
 	public void setPincode(String pincode) {
 		this.pincode = pincode;
 	}
-	private String state;
-	private String pincode;
-
-
+	
+	public String getPhno() {
+		return phno;
+	}
+	public void setPhno(String phno) {
+		this.phno = phno;
+	}
 	@Override
 	public String toString() {
-		return "User [id=" + id + ", name=" + name + ", email=" + email + ", password=" + password + ", username="
-				+ username + ", address=" + address + ", landmark=" + landmark + ", city=" + city + ", state=" + state
-				+ ", pincode=" + pincode + "]";
+		return "User [id=" + id + ", name=" + name + ", email=" + email + ", username=" + username + ", password="
+				+ password + ", address=" + address + ", landmark=" + landmark + ", city=" + city + ", state=" + state
+				+ ", pincode=" + pincode + ", phno=" + phno + "]";
 	}
 
 

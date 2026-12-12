@@ -27,4 +27,10 @@ public interface BookDAO {
 	
 	public List<BookDtls> getAllOtherBook();
 	
+	public List<BookDtls> getBookByOther(String email, String cate);
+	
+	public boolean otherBookDelete(String email, String cat, int id);
+	
+	public List<BookDtls> getBookBySearch(String ch);
+	
 }

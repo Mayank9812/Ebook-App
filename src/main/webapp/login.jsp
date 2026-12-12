@@ -11,29 +11,118 @@
 <%@include file="all_component/allCss.jsp" %>
 <style>
     body {
-        background-color: #f4f6f9;
+        background: linear-gradient(135deg, #e0f2fe, #f8f9fa);
+        min-height: 100vh;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
+
     .login-card {
-        border-radius: 15px;
-        padding: 30px;
-        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        border-radius: 20px;
+        padding: 40px 35px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.12);
         background-color: #ffffff;
+        transition: transform 0.3s, box-shadow 0.3s;
     }
+
+    .login-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.18);
+    }
+
     .login-card h3 {
-        color: #303f9f;
-        font-weight: 700;
+        text-align: center;
+        font-size: 2rem;
+        font-weight: bold;
+        margin-bottom: 25px;
+        background: linear-gradient(90deg, #dc3545, #c82333);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
     }
-    .btn-success {
-        background-color: #303f9f;
-        border-color: #303f9f;
+
+    .form-control {
+        border-radius: 12px;
+        padding: 12px 15px 12px 40px;
+        border: 1px solid #ccc;
+        transition: all 0.3s ease;
+        position: relative;
     }
-    .btn-success:hover {
-        background-color: #1a237e;
-        border-color: #1a237e;
+
+    .form-control:focus {
+        border-color: #dc3545;
+        box-shadow: 0 0 8px rgba(220,35,51,0.3);
+        outline: none;
+    }
+
+    .form-group {
+        position: relative;
+        margin-bottom: 18px;
+    }
+
+    .form-group i {
+        position: absolute;
+        top: 50%;
+        left: 12px;
+        transform: translateY(-50%);
+        color: #dc3545;
+        font-size: 1rem;
+    }
+
+    .btn-login {
+        background: linear-gradient(90deg, #dc3545, #c82333);
+        border: none;
+        color: #fff;
+        font-weight: 600;
+        padding: 12px 0;
+        border-radius: 12px;
+        transition: all 0.3s ease;
+    }
+
+    .btn-login:hover {
+        background: linear-gradient(90deg, #c82333, #b71c1c);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+    }
+
+    .alert-msg {
+        padding: 10px 15px;
+        border-radius: 12px;
+        margin-bottom: 15px;
+        font-weight: 500;
+        text-align: center;
+    }
+
+    .alert-success {
+        background-color: #d1e7dd;
+        color: #0f5132;
+    }
+
+    .alert-danger {
+        background-color: #f8d7da;
+        color: #842029;
+    }
+
+    .text-center a {
+        text-decoration: none;
+        color: #dc3545;
+        font-weight: 600;
+    }
+
+    .text-center a:hover {
+        text-decoration: underline;
+    }
+
+    @media (max-width: 576px) {
+        .login-card {
+            padding: 30px 20px;
+        }
+        .login-card h3 {
+            font-size: 1.6rem;
+        }
     }
 </style>
 </head>
 <body>
+
 <%@include file="all_component/navbar.jsp" %>
 
 <div class="container mt-5">
@@ -41,19 +130,19 @@
         <div class="col-md-5">
             <div class="login-card shadow rounded-4">
 
-                <h3 class="text-center mb-4">Login</h3>
+                <h3>Login</h3>
 
-                <!-- Display error message -->
-                <c:if test="${not empty failedMsg }">
-                    <p class="text-center text-danger fw-bold">${failedMsg }</p>
+                <!-- Error message -->
+                <c:if test="${not empty failedMsg}">
+                    <div class="alert-msg alert-danger">${failedMsg}</div>
                     <%
                         session.removeAttribute("failedMsg"); 
                     %>
                 </c:if>  
 
-                <!-- Display success message -->
-                <c:if test="${not empty Msg }">
-                    <p class="text-center text-success fw-bold">${Msg }</p>
+                <!-- Success message -->
+                <c:if test="${not empty Msg}">
+                    <div class="alert-msg alert-success">${Msg}</div>
                     <%
                         session.removeAttribute("Msg"); 
                     %>
@@ -61,23 +150,23 @@
 
                 <!-- Login Form -->
                 <form action="login" method="post">
-                    <div class="mb-3">
-                        <label for="loginId" class="form-label">Username or Email</label>
-                        <input type="text" class="form-control" id="loginId" name="loginId" placeholder="Enter your username or email" required>
+                    <div class="form-group">
+                        <i class="fa-solid fa-user"></i>
+                        <input type="text" class="form-control" id="loginId" name="loginId" placeholder="Username or Email" required>
                     </div>
 
-                    <div class="mb-3">
-                        <label for="password" class="form-label">Password</label>
-                        <input type="password" class="form-control" id="password" name="password" placeholder="Enter your password" required>
+                    <div class="form-group">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" class="form-control" id="password" name="password" placeholder="Password" required>
                     </div>
 
                     <div class="d-grid mt-3">
-                        <button type="submit" class="btn btn-success btn-lg">Login</button>
+                        <button type="submit" class="btn btn-login btn-lg">Login</button>
                     </div>
                 </form>
 
                 <div class="text-center mt-4">
-                    <p>Don't have an account? <a href="register.jsp" class="text-primary fw-bold">Register here</a></p>
+                    <p>Don't have an account? <a href="register.jsp">Register here</a></p>
                 </div>
 
             </div>

@@ -44,15 +44,11 @@ public class CartServlet extends HttpServlet{
 			
 			if(f) {
 				session.setAttribute("addCart" , "Book Added To Cart!");
-				resp.sendRedirect("all_new_book.jsp");
+			resp.sendRedirect("index.jsp");
 			}else {
 				session.setAttribute("Failed" , "Smth went wrong!");
-				resp.sendRedirect("all_new_book.jsp");
-			}
-			
-			
-			
-			
+			resp.sendRedirect("index.jsp");
+			}	
 		} catch (Exception e) {
 			e.printStackTrace();
 		}

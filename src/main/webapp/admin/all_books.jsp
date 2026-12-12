@@ -14,40 +14,34 @@
     <%@include file="allCss.jsp" %>
     <style>
         body { background-color: #f8f9fa; }
-        .card { border-radius: 15px; box-shadow: 0px 4px 15px rgba(0,0,0,0.1); }
+        .card { border-radius: 20px; box-shadow: 0 8px 25px rgba(0,0,0,0.12); }
         table th, table td { vertical-align: middle; }
-        img { border-radius: 8px; }
+        img { border-radius: 8px; object-fit: cover; }
         .table-hover tbody tr:hover { background-color: rgba(0, 0, 0, 0.03); }
-        .badge { font-size: 0.85rem; }
+        .badge { font-size: 0.85rem; font-weight: 500; }
+        .btn { font-weight: 500; }
+        .alert { border-radius: 12px; padding: 10px 15px; }
     </style>
 </head>
 <body>
 <%@include file= "navbar.jsp" %>
-<c:if test="${empty userobj }">
-	<c:redirect url="../Login.jsp"></c:redirect>
+<c:if test="${empty userobj}">
+    <c:redirect url="../login.jsp"></c:redirect>
 </c:if>
 
 <div class="container mt-5">
     <div class="card p-4">
-        <h3 class="text-center mb-4 fw-bold">📚 All Books</h3>
+        <h3 class="text-center mb-4 fw-bold text-primary">📚 All Books</h3>
 
-        <%
-            BookDAOImpl dao = new BookDAOImpl(DBConnect.getConn());
-            List<BookDtls> list = dao.getAllBooks();
-
-            String successMsg = (String) session.getAttribute("successMsg");
-            String errorMsg = (String) session.getAttribute("errorMsg");
-            if(successMsg != null) { %>
-                <div class="alert alert-success text-center">${successMsg}</div>
-        <%
-                session.removeAttribute("successMsg");
-            }
-            if(errorMsg != null) { %>
-                <div class="alert alert-danger text-center">${errorMsg}</div>
-        <%
-                session.removeAttribute("errorMsg");
-            }
-        %>
+        <!-- Success / Error Messages -->
+        <c:if test="${not empty sessionScope.successMsg}">
+            <div class="alert alert-success text-center">${sessionScope.successMsg}</div>
+            <c:remove var="successMsg" scope="session"/>
+        </c:if>
+        <c:if test="${not empty sessionScope.errorMsg}">
+            <div class="alert alert-danger text-center">${sessionScope.errorMsg}</div>
+            <c:remove var="errorMsg" scope="session"/>
+        </c:if>
 
         <div class="table-responsive">
             <table class="table table-bordered table-striped table-hover text-center align-middle">
@@ -65,6 +59,8 @@
                 </thead>
                 <tbody>
                 <%
+                    BookDAOImpl dao = new BookDAOImpl(DBConnect.getConn());
+                    List<BookDtls> list = dao.getAllBooks();
                     for(BookDtls b : list) {
                 %>
                     <tr>
@@ -111,6 +107,7 @@
         </div>
     </div>
 </div>
+
 <%@include file="footer.jsp" %>
 </body>
 </html>

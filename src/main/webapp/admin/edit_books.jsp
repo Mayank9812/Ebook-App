@@ -17,9 +17,10 @@
     <%@include file="allCss.jsp" %>
     <style>
         body { background-color: #f8f9fa; }
-        .card { border-radius: 15px; box-shadow: 0px 4px 15px rgba(0,0,0,0.1); }
-        .btn { min-width: 120px; }
-        .alert { font-size: 0.95rem; }
+        .card { border-radius: 20px; box-shadow: 0 8px 25px rgba(0,0,0,0.12); }
+        .btn { min-width: 140px; font-weight: 500; }
+        .alert { font-size: 0.95rem; border-radius: 12px; padding: 10px 15px; }
+        .form-label { font-weight: 500; }
     </style>
 </head>
 <body>
@@ -29,9 +30,9 @@
     <div class="row justify-content-center">
         <div class="col-md-6">
             <div class="card p-4">
-                <h3 class="text-center mb-4 fw-bold">✏️ Edit Book</h3>
+                <h3 class="text-center mb-4 fw-bold text-primary">✏️ Edit Book</h3>
 
-                <!-- Success or error messages -->
+                <!-- Success / Error Messages -->
                 <c:if test="${not empty sessionScope.successMsg}">
                     <div class="alert alert-success text-center">${sessionScope.successMsg}</div>
                     <c:remove var="successMsg" scope="session"/>
