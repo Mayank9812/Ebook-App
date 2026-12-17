@@ -110,7 +110,7 @@ User u = (User) session.getAttribute("userobj");
                         %>
                         <a href="<%=addCartUrl%>" class="btn btn-danger btn-sm"><i class="fa-solid fa-cart-plus"></i> Add Cart</a>
                         <a href="view_books.jsp?bid=<%=b.getBookId()%>" class="btn btn-success btn-sm">View</a>
-                        <a href="#" class="btn btn-sm price-btn text-white"><i class="fa-solid fa-indian-rupee-sign"></i> <%=b.getPrice()%></a>
+                        <span class="btn btn-sm price-btn text-white" style="cursor: default;"><i class="fa-solid fa-indian-rupee-sign"></i> <%=b.getPrice()%></span>
                     </div>
                 </div>
             </div>

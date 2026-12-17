@@ -101,7 +101,7 @@
                     <p><span class="badge bg-warning text-dark"><%=b.getBookCategory()%></span></p>
                     <div class="d-flex justify-content-center gap-2 flex-wrap mt-2">
                         <a href="view_books.jsp?bid=<%=b.getBookId()%>" class="btn btn-success btn-sm">View</a>
-                        <a href="#" class="btn btn-sm price-btn text-white"><i class="fa-solid fa-indian-rupee-sign"></i> <%=b.getPrice()%></a>
+                        <span class="btn btn-sm price-btn text-white" style="cursor: default;"><i class="fa-solid fa-indian-rupee-sign"></i> <%=b.getPrice()%></span>
                     </div>
                 </div>
             </div>

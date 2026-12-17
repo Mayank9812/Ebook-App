@@ -165,25 +165,25 @@ User u = (User) session.getAttribute("userobj");
         for (BookDtls b : list2) {
         %>
         <div class="col-md-3 col-sm-6">
-            <div class="card crd-ho h-100 text-center">
-                <div class="card-body">
-                    <img src="img/<%=b.getPhotoName()%>" alt="<%=b.getBookName()%>">
-                    <h5 class="mt-2"><%=b.getBookName()%></h5>
-                    <p class="text-muted"><%=b.getAuthor()%></p>
-                    <p><span class="badge bg-secondary"><%=b.getBookCategory()%></span></p>
-                    <div class="d-flex justify-content-center gap-2 flex-wrap mt-2">
-                        <a href="view_books.jsp?bid=<%=b.getBookId()%>" class="btn btn-success btn-sm">View</a>
-                        <%
-                        if (!b.getBookCategory().equals("Other")) {
-                            String addCartUrl = (u==null) ? "login.jsp" : "cart?bid="+b.getBookId()+"&uid="+u.getId();
-                        %>
-                        <a href="<%=addCartUrl%>" class="btn btn-danger btn-sm"><i class="fa-solid fa-cart-plus"></i> Add Cart</a>
-                        <% } %>
-                        <a href="#" class="btn btn-sm price-btn text-white"><i class="fa-solid fa-indian-rupee-sign"></i> <%=b.getPrice()%></a>
-                    </div>
-                </div>
+    <div class="card crd-ho h-100 text-center">
+        <div class="card-body">
+            <img src="img/<%=b.getPhotoName()%>" alt="<%=b.getBookName()%>">
+            <h5 class="mt-2"><%=b.getBookName()%></h5>
+            <p class="text-muted"><%=b.getAuthor()%></p>
+            <p><span class="badge bg-secondary"><%=b.getBookCategory()%></span></p>
+            <div class="d-flex justify-content-center gap-2 flex-wrap mt-2">
+                <a href="view_books.jsp?bid=<%=b.getBookId()%>" class="btn btn-success btn-sm">View</a>
+                <%
+                if (!b.getBookCategory().equals("Other")) {
+                    String addCartUrl = (u==null) ? "login.jsp" : "cart?bid="+b.getBookId()+"&uid="+u.getId();
+                %>
+                <a href="<%=addCartUrl%>" class="btn btn-danger btn-sm"><i class="fa-solid fa-cart-plus"></i> Add Cart</a>
+                <% } %>
+                <span class="btn btn-sm price-btn text-white" style="cursor: default;"><i class="fa-solid fa-indian-rupee-sign"></i> <%=b.getPrice()%></span>
             </div>
         </div>
+    </div>
+</div>
         <% } %>
     </div>
     <div class="text-center mt-4">
